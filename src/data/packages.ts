@@ -1,4 +1,5 @@
 import type { TourPackage } from '@/types';
+import { BROCHURE_PACKAGES } from '@/data/brochurePackages';
 
 export const PACKAGES: TourPackage[] = [
   {
@@ -433,6 +434,7 @@ export const PACKAGES: TourPackage[] = [
     trending: false,
     badge: 'Limited',
   },
+  ...BROCHURE_PACKAGES,
 ];
 
 export const MORE_TOUR_OPTIONS = [

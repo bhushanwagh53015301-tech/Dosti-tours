@@ -29,20 +29,24 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
-              <img
-                src={LOGO_PATH}
-                alt={SITE_NAME}
+              <div
                 className={cn(
-                  'w-11 h-11 rounded-xl object-cover transition-shadow',
+                  'flex h-14 w-12 items-center justify-center rounded-xl bg-white p-1.5 transition-shadow',
                   isScrolled ? 'shadow-card' : 'shadow-lg ring-1 ring-white/30'
                 )}
-              />
+              >
+                <img
+                  src={LOGO_PATH}
+                  alt={SITE_NAME}
+                  className="h-full w-full object-contain"
+                />
+              </div>
               <div>
                 <span className={cn('font-extrabold text-xl leading-none block', isScrolled ? 'text-primary' : 'text-white')}>
                   Dosti
                 </span>
                 <span className={cn('text-[10px] leading-none font-medium tracking-[0.2em] uppercase', isScrolled ? 'text-accent' : 'text-white/70')}>
-                  Tour & Travels
+                  Tours & Travels
                 </span>
               </div>
             </Link>

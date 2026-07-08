@@ -1,17 +1,32 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, MapPin, Calendar, Users, ChevronDown } from 'lucide-react';
+import { Search, MapPin, Calendar, Users, ChevronDown, Clock3, Phone, MessageCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { WHATSAPP } from '@/lib/constants';
+import { LOGO_PATH, PHONE, SITE_NAME, SITE_TAGLINE, WHATSAPP } from '@/lib/constants';
+import { PACKAGES } from '@/data/packages';
 
-const HERO_IMAGES = [
-  'https://dosti-tours-and-travels.vercel.app/assets/hero-beach-BixBB0NJ.jpg',
-  'https://dosti-tours-and-travels.vercel.app/assets/kashmir-BT63mUPl.jpg',
-  'https://dosti-tours-and-travels.vercel.app/assets/spiritual-BR0AP9O5.jpg',
-  'https://dosti-tours-and-travels.vercel.app/assets/saurashtra-DaEEP_lv.jpg',
+const HERO_SLIDES = [
+  {
+    name: 'Narmada',
+    image: '/home-banners/narmada.jpg',
+  },
+  {
+    name: 'Chardham',
+    image: '/home-banners/chardham.webp',
+  },
+  {
+    name: 'Bhutan',
+    image: '/home-banners/bhutan.jpg',
+  },
+  {
+    name: 'Dubai',
+    image: '/home-banners/dubai.jpg',
+  },
+  {
+    name: 'Thailand',
+    image: '/home-banners/thailand.jpg',
+  },
 ];
-
-const ROTATING_WORDS = ['Lakshadweep', 'Kashmir', 'Ayodhya', 'Ladakh', 'Panchamahabhut', 'Thailand'];
 
 const wordVariants = {
   enter: { y: 40, opacity: 0 },
@@ -21,23 +36,48 @@ const wordVariants = {
 
 export function HeroSection() {
   const [imgIndex, setImgIndex] = useState(0);
-  const [wordIndex, setWordIndex] = useState(0);
   const [destination, setDestination] = useState('');
+  const [travelMonth, setTravelMonth] = useState('');
+  const [travellers, setTravellers] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
-    const imgTimer = setInterval(() => setImgIndex(i => (i + 1) % HERO_IMAGES.length), 5000);
+    const imgTimer = setInterval(() => setImgIndex(i => (i + 1) % HERO_SLIDES.length), 5000);
     return () => clearInterval(imgTimer);
-  }, []);
-
-  useEffect(() => {
-    const wordTimer = setInterval(() => setWordIndex(i => (i + 1) % ROTATING_WORDS.length), 2500);
-    return () => clearInterval(wordTimer);
   }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate(`/packages${destination ? `?search=${encodeURIComponent(destination)}` : ''}`);
+    const query = destination.trim().toLowerCase();
+
+    if (!query) {
+      navigate('/packages');
+      return;
+    }
+
+    const exactMatch = PACKAGES.find(pkg =>
+      pkg.title.toLowerCase() === query ||
+      pkg.destination.toLowerCase() === query ||
+      pkg.slug.toLowerCase() === query
+    );
+
+    if (exactMatch) {
+      navigate(`/packages/${exactMatch.slug}`);
+      return;
+    }
+
+    const partialMatches = PACKAGES.filter(pkg =>
+      pkg.title.toLowerCase().includes(query) ||
+      pkg.destination.toLowerCase().includes(query) ||
+      pkg.tags.some(tag => tag.toLowerCase().includes(query))
+    );
+
+    if (partialMatches.length === 1) {
+      navigate(`/packages/${partialMatches[0].slug}`);
+      return;
+    }
+
+    navigate(`/packages?search=${encodeURIComponent(destination.trim())}`);
   };
 
   return (
@@ -46,16 +86,16 @@ export function HeroSection() {
         <AnimatePresence mode="wait">
           <motion.img
             key={imgIndex}
-            src={HERO_IMAGES[imgIndex]}
+            src={HERO_SLIDES[imgIndex].image}
             alt="Dosti destinations"
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.5, ease: 'easeInOut' }}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/50 via-primary/20 to-primary/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/30 to-primary/80" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
@@ -64,10 +104,15 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/30 text-white text-sm font-medium px-4 py-2 rounded-full mb-6"
+            className="inline-flex max-w-full items-center gap-3 rounded-full border border-white/30 bg-white/15 px-4 py-3 text-white backdrop-blur-sm mb-6"
           >
-            <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-            Thane-based spiritual, family and group tours
+            <div className="flex h-16 w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-card ring-2 ring-white/40">
+              <img src={LOGO_PATH} alt={SITE_NAME} className="h-full w-full object-contain" />
+            </div>
+            <div className="text-left">
+              <div className="font-extrabold text-base leading-tight">Maharashtra Based Tours & Travels</div>
+              <div className="text-xs text-white/75">Trusted group departures with personal support</div>
+            </div>
           </motion.div>
 
           <motion.h1
@@ -76,28 +121,28 @@ export function HeroSection() {
             transition={{ delay: 0.35, duration: 0.7, ease: 'easeOut' as const }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-2"
           >
-            Scenic journeys for families,
-            <br />groups and soulful getaways
+            Explore with Dosti,
+            <br />travel with friendship
           </motion.h1>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="h-14 sm:h-16 flex items-center justify-center mb-6 overflow-hidden"
+            className="mb-6 flex min-h-[56px] items-center justify-center overflow-hidden sm:min-h-[64px]"
           >
-            <span className="text-2xl sm:text-3xl md:text-4xl font-bold text-white/80">Explore </span>
-            <span className="inline-block overflow-hidden ml-2 h-12 sm:h-14">
+            <span className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">Home Banner</span>
+            <span className="ml-3 inline-block h-12 overflow-hidden sm:h-14">
               <AnimatePresence mode="wait">
                 <motion.span
-                  key={wordIndex}
+                  key={imgIndex}
                   variants={wordVariants}
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  className="block text-2xl sm:text-3xl md:text-4xl font-extrabold text-gold"
+                  className="block text-2xl font-extrabold text-[#F5A623] sm:text-3xl md:text-4xl"
                 >
-                  {ROTATING_WORDS[wordIndex]}
+                  {HERO_SLIDES[imgIndex].name}
                 </motion.span>
               </AnimatePresence>
             </span>
@@ -107,10 +152,38 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            className="text-white/75 text-base sm:text-lg max-w-xl mx-auto mb-10"
+            className="text-white/80 text-base sm:text-lg max-w-2xl mx-auto mb-8"
           >
-            From beaches to spiritual routes, Dosti plans practical departures with comfort and personal support at the center.
+            Tagline: <span className="font-semibold italic text-white">{SITE_TAGLINE}</span>
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.68, duration: 0.6 }}
+            className="mb-8 flex flex-wrap items-center justify-center gap-3 text-sm"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-sm">
+              <Clock3 size={16} className="text-gold" />
+              <span><span className="font-semibold">Opening Time:</span> Open All Days</span>
+            </div>
+            <a
+              href={`tel:${PHONE}`}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              <Phone size={16} className="text-gold" />
+              <span><span className="font-semibold">Call Button:</span> {PHONE}</span>
+            </a>
+            <a
+              href={`https://wa.me/${WHATSAPP}?text=Hi!%20I%20want%20to%20know%20more%20about%20your%20tour%20packages.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              <MessageCircle size={16} className="text-gold" />
+              <span><span className="font-semibold">WhatsApp:</span> 8828224121</span>
+            </a>
+          </motion.div>
 
           <motion.form
             onSubmit={handleSearch}
@@ -132,12 +205,22 @@ export function HeroSection() {
 
             <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-3 sm:w-40">
               <Calendar size={18} className="text-gold flex-shrink-0" />
-              <input type="text" placeholder="When?" className="bg-transparent text-white placeholder-white/60 text-sm font-medium w-full focus:outline-none" />
+              <input
+                type="month"
+                value={travelMonth}
+                onChange={e => setTravelMonth(e.target.value)}
+                className="bg-transparent text-white placeholder-white/60 text-sm font-medium w-full focus:outline-none [color-scheme:dark]"
+                aria-label="Travel month"
+              />
             </div>
 
             <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-3 sm:w-36">
               <Users size={18} className="text-gold flex-shrink-0" />
-              <select className="bg-transparent text-white/80 text-sm font-medium w-full focus:outline-none cursor-pointer">
+              <select
+                value={travellers}
+                onChange={e => setTravellers(e.target.value)}
+                className="bg-transparent text-white/80 text-sm font-medium w-full focus:outline-none cursor-pointer"
+              >
                 <option value="" className="text-gray-800">Travelers</option>
                 <option value="1" className="text-gray-800">1 Person</option>
                 <option value="2" className="text-gray-800">2 People</option>
@@ -148,7 +231,7 @@ export function HeroSection() {
 
             <button type="submit" className="flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-6 py-3 rounded-xl transition-colors sm:w-auto w-full">
               <Search size={18} />
-              <span>Search</span>
+              <span>Book Now</span>
             </button>
           </motion.form>
 
@@ -156,7 +239,7 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.95, duration: 0.6 }}
-            className="mt-4"
+            className="mt-4 flex flex-wrap items-center justify-center gap-3"
           >
             <a
               href={`https://wa.me/${WHATSAPP}?text=Hi!%20I'm%20interested%20in%20your%20tour%20packages.`}
@@ -165,6 +248,12 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 rounded-full bg-green-500 px-5 py-3 text-sm font-bold text-white shadow-card transition hover:-translate-y-0.5"
             >
               Chat on WhatsApp
+            </a>
+            <a
+              href={`tel:${PHONE}`}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-primary shadow-card transition hover:-translate-y-0.5"
+            >
+              Call Now
             </a>
           </motion.div>
 
@@ -175,13 +264,13 @@ export function HeroSection() {
             className="mt-5 flex flex-wrap items-center justify-center gap-2"
           >
             <span className="text-white/50 text-xs">Popular:</span>
-            {['Lakshadweep', 'Panchamahabhut', 'Kashmir', 'Ayodhya', 'Goa', 'Thailand'].map(dest => (
+            {HERO_SLIDES.map(slide => (
               <button
-                key={dest}
-                onClick={() => navigate(`/packages?search=${dest}`)}
+                key={slide.name}
+                onClick={() => navigate(`/packages?search=${slide.name}`)}
                 className="text-xs text-white/70 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full border border-white/20 transition-all"
               >
-                {dest}
+                {slide.name}
               </button>
             ))}
           </motion.div>

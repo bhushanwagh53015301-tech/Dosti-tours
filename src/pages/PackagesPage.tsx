@@ -1,11 +1,12 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, Search } from 'lucide-react';
 import { MORE_TOUR_OPTIONS, PACKAGES } from '@/data/packages';
 import { PackageCard } from '@/components/common/PackageCard';
 import { pageTransitionVariants, fadeUpVariants, containerVariants } from '@/lib/animations';
 import { cn } from '@/lib/cn';
+import { PHONE, WHATSAPP } from '@/lib/constants';
 
 const DURATIONS = ['1-3 Nights', '4-6 Nights', '7-10 Nights', '10+ Nights'];
 const CATEGORIES = ['domestic', 'international'] as const;
@@ -16,6 +17,8 @@ export function PackagesPage() {
   const [category, setCategory] = useState<string>(params.get('category') || '');
   const [search, setSearch] = useState(params.get('search') || '');
   const [tag, setTag] = useState(params.get('tag') || '');
+  const [travelMonth, setTravelMonth] = useState(params.get('when') || '');
+  const [travellers, setTravellers] = useState(params.get('travellers') || '');
   const [duration, setDuration] = useState('');
   const [maxPrice, setMaxPrice] = useState(100000);
   const [sortBy, setSortBy] = useState('Featured');
@@ -48,9 +51,29 @@ export function PackagesPage() {
     setCategory('');
     setSearch('');
     setTag('');
+    setTravelMonth('');
+    setTravellers('');
     setDuration('');
     setMaxPrice(100000);
   };
+
+  const searchSummary = useMemo(() => {
+    const parts: string[] = [];
+    if (search) parts.push(`Destination: ${search}`);
+    if (travelMonth) {
+      const formattedMonth = new Date(`${travelMonth}-01`).toLocaleDateString('en-IN', {
+        month: 'long',
+        year: 'numeric',
+      });
+      parts.push(`Travel month: ${formattedMonth}`);
+    }
+    if (travellers) parts.push(`Travellers: ${travellers}`);
+    return parts;
+  }, [search, travelMonth, travellers]);
+
+  const enquiryText = encodeURIComponent(
+    `Hi, I want to enquire about tour packages.${search ? ` Destination: ${search}.` : ''}${travelMonth ? ` Travel month: ${travelMonth}.` : ''}${travellers ? ` Travellers: ${travellers}.` : ''}`
+  );
 
   return (
     <motion.div variants={pageTransitionVariants} initial="initial" animate="animate" exit="exit" className="min-h-screen">
@@ -58,6 +81,15 @@ export function PackagesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-3">Dosti Tour Packages</h1>
           <p className="text-white/60 text-base">{filtered.length} active packages with more brochure departures available on request.</p>
+          {searchSummary.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              {searchSummary.map(item => (
+                <span key={item} className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white">
+                  {item}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -142,6 +174,34 @@ export function PackagesPage() {
                 </select>
               </div>
             </div>
+
+            {searchSummary.length > 0 && (
+              <div className="mb-6 rounded-2xl border border-primary-100 bg-primary-50 p-4 sm:p-5">
+                <p className="text-sm font-semibold text-primary">Search request saved from home page.</p>
+                <p className="mt-1 text-sm text-gray-600">
+                  Browse matching packages below, or contact us for a custom departure based on your selected month and group size.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <a
+                    href={`https://wa.me/${WHATSAPP}?text=${enquiryText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl bg-green-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-600"
+                  >
+                    Enquire on WhatsApp
+                  </a>
+                  <Link
+                    to={`/contact?destination=${encodeURIComponent(search)}&date=${encodeURIComponent(travelMonth)}&travellers=${encodeURIComponent(travellers)}`}
+                    className="rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white"
+                  >
+                    Send Enquiry
+                  </Link>
+                  <a href={`tel:${PHONE}`} className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:border-primary hover:text-primary">
+                    Call {PHONE}
+                  </a>
+                </div>
+              </div>
+            )}
 
             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
               {filtered.length === 0 ? (

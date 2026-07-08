@@ -1,5 +1,5 @@
 export const SITE_NAME = 'Dosti Tour & Travels';
-export const SITE_TAGLINE = 'Comfort-first spiritual, family and group tours';
+export const SITE_TAGLINE = 'Relation of Friendship';
 export const LOGO_PATH = '/dosti-logo.jpeg';
 
 export const PHONE = '9429694477';
@@ -7,7 +7,7 @@ export const ALT_PHONES = ['9594880123', '9702251584'];
 export const WHATSAPP = '918828224121';
 export const EMAIL = 'dostitour@gmail.com';
 export const ADDRESS = 'Office Number 101/16, Heramb Sankul, Uthalsar Road, Near Shivsena Office, Uthalsar, Thane West 400601';
-export const OFFICE_HOURS = 'Mon - Sat: 10:00 AM - 8:00 PM';
+export const OFFICE_HOURS = 'Open All Days';
 export const OWNERS = 'Shekhar Parte & Pravin Bangar';
 
 export const SOCIAL_LINKS = {

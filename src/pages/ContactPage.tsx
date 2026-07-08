@@ -81,10 +81,10 @@ export function ContactPage() {
           <motion.div variants={fadeUpVariants} custom={2} className="bg-white rounded-2xl shadow-card p-8">
             <h2 className="text-xl font-bold text-gray-900 mb-6">Send Us a Message</h2>
             {submitted ? (
-              <div className="text-center py-12">
-                <CheckCircle size={48} className="mx-auto mb-4 text-green-500" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Enquiry received</h3>
-                <p className="text-gray-500">We&apos;ll get back to you shortly on call or WhatsApp.</p>
+              <div className="rounded-2xl border border-green-200 bg-green-50 px-6 py-12 text-center">
+                <CheckCircle size={52} className="mx-auto mb-4 text-green-600" />
+                <h3 className="text-2xl font-bold text-green-900 mb-2">Enquiry Received Confirmation</h3>
+                <p className="text-green-800 font-medium">Thank you. We&apos;ll contact you shortly on call or WhatsApp.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">

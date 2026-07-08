@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, Star, ArrowRight } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { useTilt } from '@/hooks/useTilt';
 import { cn } from '@/lib/cn';
@@ -12,13 +12,14 @@ interface PackageCardProps {
 
 const badgeVariants: Record<string, 'accent' | 'gold' | 'green' | 'primary'> = {
   'Best Seller': 'accent',
-  'Hot Deal':    'gold',
-  'New':         'green',
-  'Limited':     'primary',
+  'Hot Deal': 'gold',
+  'New': 'green',
+  'Limited': 'primary',
 };
 
 export function PackageCard({ pkg, className }: PackageCardProps) {
   const { ref, handleMouseMove, handleMouseLeave } = useTilt({ maxTilt: 5, scale: 1.02 });
+  const hasPrice = pkg.price.discounted > 0;
 
   return (
     <div
@@ -26,74 +27,90 @@ export function PackageCard({ pkg, className }: PackageCardProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ transformStyle: 'preserve-3d' }}
-      className={cn('rounded-2xl overflow-hidden bg-white shadow-card group cursor-pointer flex flex-col', className)}
+      className={cn('group flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-card', className)}
     >
-      {/* Image */}
-      <div className="relative overflow-hidden h-52 flex-shrink-0">
+      <div className="relative h-52 flex-shrink-0 overflow-hidden">
         <img
           src={pkg.coverImage}
           alt={pkg.title}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
-        {/* Badges */}
-        <div className="absolute top-3 left-3 flex gap-1.5">
+        <div className="absolute left-3 top-3 flex gap-1.5">
           {pkg.badge && (
-            <Badge variant={badgeVariants[pkg.badge] || 'accent'} size="sm">{pkg.badge}</Badge>
+            <Badge variant={badgeVariants[pkg.badge] || 'accent'} size="sm">
+              {pkg.badge}
+            </Badge>
           )}
-          <Badge variant="dark" size="sm">{pkg.category === 'domestic' ? '🇮🇳 India' : '🌍 Intl'}</Badge>
+          <Badge variant="dark" size="sm">
+            {pkg.category === 'domestic' ? 'India' : 'Intl'}
+          </Badge>
         </div>
 
-        {/* Duration overlay */}
         <div className="absolute bottom-3 left-3">
-          <span className="flex items-center gap-1 text-white text-xs font-medium bg-black/40 backdrop-blur-sm rounded-full px-2.5 py-1">
+          <span className="flex items-center gap-1 rounded-full bg-black/40 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
             <Clock size={11} />
             {pkg.duration.nights}N / {pkg.duration.days}D
           </span>
         </div>
 
-        {/* View Details hover overlay */}
-        <div className="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute inset-0 flex items-center justify-center bg-primary/80 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <Link
             to={`/packages/${pkg.slug}`}
-            className="flex items-center gap-2 bg-white text-primary font-semibold px-4 py-2 rounded-xl text-sm hover:bg-cream transition-colors"
+            className="flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-cream"
           >
             View Details <ArrowRight size={14} />
           </Link>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-4 flex flex-col flex-1">
-        <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2">{pkg.title}</h3>
+      <div className="flex flex-1 flex-col p-4">
+        <div className="mb-1 flex items-start justify-between gap-2">
+          <h3 className="line-clamp-2 text-sm font-bold leading-snug text-gray-900">{pkg.title}</h3>
         </div>
-        <div className="flex items-center gap-1 text-gray-500 text-xs mb-3">
+
+        <div className="mb-3 flex items-center gap-1 text-xs text-gray-500">
           <MapPin size={11} />
           {pkg.destination}, {pkg.country}
         </div>
 
-        {/* Rating */}
-        <div className="flex items-center gap-1 mb-3">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} size={12} className={i < Math.floor(pkg.rating) ? 'text-gold fill-gold' : 'text-gray-200 fill-gray-100'} />
+        <div className="mb-3 flex items-center gap-1">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <Star
+              key={index}
+              size={12}
+              className={index < Math.floor(pkg.rating) ? 'fill-gold text-gold' : 'fill-gray-100 text-gray-200'}
+            />
           ))}
-          <span className="text-xs text-gray-500 ml-1">{pkg.rating} ({pkg.reviewCount})</span>
+          <span className="ml-1 text-xs text-gray-500">
+            {pkg.rating} ({pkg.reviewCount})
+          </span>
         </div>
 
-        <div className="mt-auto pt-3 border-t border-gray-100 flex items-end justify-between">
+        <div className="mt-auto flex items-end justify-between border-t border-gray-100 pt-3">
           <div>
-            <p className="text-xs text-gray-400 line-through">₹{pkg.price.original.toLocaleString('en-IN')}</p>
-            <p className="text-primary font-bold text-base">
-              {pkg.price.currency}{pkg.price.discounted.toLocaleString('en-IN')}
-              <span className="text-gray-400 text-xs font-normal"> /person</span>
-            </p>
+            {hasPrice ? (
+              <>
+                <p className="text-xs text-gray-400 line-through">Rs. {pkg.price.original.toLocaleString('en-IN')}</p>
+                <p className="text-base font-bold text-primary">
+                  {pkg.price.currency}
+                  {pkg.price.discounted.toLocaleString('en-IN')}
+                  <span className="text-xs font-normal text-gray-400"> /person</span>
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-xs text-gray-400">Brochure departure</p>
+                <p className="text-base font-bold text-primary">Price on request</p>
+              </>
+            )}
           </div>
+
           <Link
             to={`/packages/${pkg.slug}`}
-            className="flex items-center gap-1 text-accent text-xs font-semibold hover:gap-2 transition-all"
+            className="flex items-center gap-1 text-xs font-semibold text-accent transition-all hover:gap-2"
           >
             Book Now <ArrowRight size={12} />
           </Link>
