@@ -209,7 +209,7 @@ export function HeroSection() {
                 type="month"
                 value={travelMonth}
                 onChange={e => setTravelMonth(e.target.value)}
-                className="bg-transparent text-white placeholder-white/60 text-sm font-medium w-full focus:outline-none [color-scheme:dark]"
+                className="hide-month-picker bg-transparent text-white placeholder-white/60 text-sm font-medium w-full focus:outline-none [color-scheme:dark]"
                 aria-label="Travel month"
               />
             </div>

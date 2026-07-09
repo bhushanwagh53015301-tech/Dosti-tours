@@ -81,4 +81,13 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+  .hide-month-picker::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    display: none;
+    pointer-events: none;
+  }
+  .hide-month-picker::-webkit-inner-spin-button,
+  .hide-month-picker::-webkit-clear-button {
+    display: none;
+  }
 }
