@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/cn';
 import type { Destination } from '@/types';
 
@@ -32,15 +31,6 @@ export function DestinationCard({ destination, className }: DestinationCardProps
           </span>
         </div>
       </div>
-
-      {/* Hover overlay */}
-      <motion.div
-        className="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-      >
-        <span className="bg-white text-primary font-semibold text-sm px-4 py-2 rounded-xl">
-          Explore {destination.name}
-        </span>
-      </motion.div>
     </Link>
   );
 }

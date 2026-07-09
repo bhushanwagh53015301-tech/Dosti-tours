@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { PageLayout } from '@/components/layout/PageLayout';
@@ -19,11 +19,22 @@ function Spinner() {
   );
 }
 
+function ScrollToTop() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location.pathname, location.search]);
+
+  return null;
+}
+
 export default function App() {
   const location = useLocation();
 
   return (
     <PageLayout>
+      <ScrollToTop />
       <AnimatePresence mode="wait">
         <Suspense fallback={<Spinner />}>
           <Routes location={location} key={location.pathname}>

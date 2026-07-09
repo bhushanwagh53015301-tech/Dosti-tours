@@ -239,28 +239,6 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.95, duration: 0.6 }}
-            className="mt-4 flex flex-wrap items-center justify-center gap-3"
-          >
-            <a
-              href={`https://wa.me/${WHATSAPP}?text=Hi!%20I'm%20interested%20in%20your%20tour%20packages.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-green-500 px-5 py-3 text-sm font-bold text-white shadow-card transition hover:-translate-y-0.5"
-            >
-              Chat on WhatsApp
-            </a>
-            <a
-              href={`tel:${PHONE}`}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-primary shadow-card transition hover:-translate-y-0.5"
-            >
-              Call Now
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 0.6 }}
             className="mt-5 flex flex-wrap items-center justify-center gap-2"
           >
             <span className="text-white/50 text-xs">Popular:</span>

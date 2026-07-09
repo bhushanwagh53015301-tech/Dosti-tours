@@ -52,7 +52,13 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               {socials.map(({ icon: Icon, href }) => (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-700 transition-colors hover:bg-accent">
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-700 transition-colors hover:bg-accent"
+                >
                   <Icon size={16} />
                 </a>
               ))}
@@ -64,7 +70,10 @@ export function Footer() {
             <ul className="space-y-2.5">
               {domesticLinks.map(item => (
                 <li key={item}>
-                  <Link to={`/packages?search=${encodeURIComponent(item)}`} className="inline-block text-sm text-white/60 transition-colors hover:text-white">
+                  <Link
+                    to={`/packages?search=${encodeURIComponent(item)}`}
+                    className="inline-block text-sm text-white/60 transition-colors hover:text-white"
+                  >
                     {item}
                   </Link>
                 </li>
@@ -77,7 +86,10 @@ export function Footer() {
             <ul className="space-y-2.5">
               {internationalLinks.map(item => (
                 <li key={item}>
-                  <Link to={`/packages?search=${encodeURIComponent(item)}`} className="inline-block text-sm text-white/60 transition-colors hover:text-white">
+                  <Link
+                    to={`/packages?search=${encodeURIComponent(item)}`}
+                    className="inline-block text-sm text-white/60 transition-colors hover:text-white"
+                  >
                     {item}
                   </Link>
                 </li>
@@ -90,7 +102,9 @@ export function Footer() {
             <ul className="mb-6 space-y-2.5">
               {quickLinks.map(link => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-sm text-white/60 transition-colors hover:text-white">{link.label}</Link>
+                  <Link to={link.href} className="text-sm text-white/60 transition-colors hover:text-white">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -98,11 +112,15 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-white/60">
               <li className="flex items-start gap-2">
                 <Phone size={14} className="mt-0.5 flex-shrink-0 text-accent" />
-                <a href={`tel:${PHONE}`} className="hover:text-white">{PHONE}</a>
+                <a href={`tel:${PHONE}`} className="hover:text-white">
+                  {PHONE}
+                </a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail size={14} className="mt-0.5 flex-shrink-0 text-accent" />
-                <a href={`mailto:${EMAIL}`} className="hover:text-white">{EMAIL}</a>
+                <a href={`mailto:${EMAIL}`} className="hover:text-white">
+                  {EMAIL}
+                </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin size={14} className="mt-0.5 flex-shrink-0 text-accent" />
@@ -142,9 +160,20 @@ export function Footer() {
 
       <div className="border-t border-primary-700 px-4 py-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col items-center justify-between gap-2 text-xs text-white/40 sm:flex-row">
-          <p>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved. Developed by{' '}
+            <a
+              href="https://webakoof.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/70 transition-colors hover:text-white"
+            >
+              Webakoof
+            </a>
+            .
+          </p>
           <div className="flex items-center gap-4">
-            <span>Thane office support • Spiritual, family and group departures</span>
+            <span>Thane office support | Spiritual, family and group departures</span>
           </div>
         </div>
       </div>

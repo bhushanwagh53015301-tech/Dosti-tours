@@ -13,6 +13,8 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const location = useLocation();
+  const isHomePage = location.pathname === '/';
+  const isOverlayMode = isHomePage && !isScrolled;
 
   return (
     <>
@@ -21,9 +23,9 @@ export function Navbar() {
         transition={{ duration: 0.3, ease: 'easeInOut' }}
         className={cn(
           'fixed top-0 left-0 right-0 z-30 transition-all duration-300',
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-lg shadow-card py-3 md:top-0'
-            : 'bg-transparent py-4 md:top-8'
+          isOverlayMode
+            ? 'bg-transparent py-4 md:top-8'
+            : 'bg-primary-900/95 backdrop-blur-lg shadow-card py-3 md:top-8 border-b border-white/10'
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,7 +34,7 @@ export function Navbar() {
               <div
                 className={cn(
                   'flex h-14 w-12 items-center justify-center rounded-xl bg-white p-1.5 transition-shadow',
-                  isScrolled ? 'shadow-card' : 'shadow-lg ring-1 ring-white/30'
+                  isOverlayMode ? 'shadow-lg ring-1 ring-white/30' : 'shadow-card'
                 )}
               >
                 <img
@@ -42,10 +44,10 @@ export function Navbar() {
                 />
               </div>
               <div>
-                <span className={cn('font-extrabold text-xl leading-none block', isScrolled ? 'text-primary' : 'text-white')}>
+                <span className="block text-xl font-extrabold leading-none text-white">
                   Dosti
                 </span>
-                <span className={cn('text-[10px] leading-none font-medium tracking-[0.2em] uppercase', isScrolled ? 'text-accent' : 'text-white/70')}>
+                <span className={cn('text-[10px] leading-none font-medium tracking-[0.2em] uppercase', isOverlayMode ? 'text-white/70' : 'text-white/55')}>
                   Tours & Travels
                 </span>
               </div>
@@ -64,7 +66,7 @@ export function Navbar() {
                       <button
                         className={cn(
                           'flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all',
-                          isScrolled ? 'text-gray-700 hover:text-primary hover:bg-gray-100' : 'text-white/90 hover:text-white hover:bg-white/10'
+                          isOverlayMode ? 'text-white/90 hover:text-white hover:bg-white/10' : 'text-white/85 hover:text-white hover:bg-white/10'
                         )}
                       >
                         {link.label}
@@ -98,8 +100,8 @@ export function Navbar() {
                       className={cn(
                         'block px-3 py-2 rounded-lg text-sm font-medium transition-all',
                         location.pathname === link.href
-                          ? (isScrolled ? 'text-primary font-semibold' : 'text-white font-semibold')
-                          : (isScrolled ? 'text-gray-700 hover:text-primary hover:bg-gray-100' : 'text-white/90 hover:text-white hover:bg-white/10')
+                          ? 'text-white font-semibold'
+                          : (isOverlayMode ? 'text-white/90 hover:text-white hover:bg-white/10' : 'text-white/85 hover:text-white hover:bg-white/10')
                       )}
                     >
                       {link.label}
@@ -110,14 +112,14 @@ export function Navbar() {
             </nav>
 
             <div className="flex items-center gap-3">
-              <Button as="link" to="/contact" variant="accent" size="sm" className="hidden lg:inline-flex animate-pulse-slow hover:animate-none">
+              <Button as="link" to="/contact" variant="accent" size="sm" className="hidden lg:inline-flex rounded-full px-5 hover:animate-none">
                 Book Now
               </Button>
               <button
                 onClick={() => setMobileOpen(true)}
                 className={cn(
                   'lg:hidden p-2 rounded-xl transition-colors',
-                  isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'
+                  isOverlayMode ? 'text-white hover:bg-white/10' : 'text-white hover:bg-white/10'
                 )}
                 aria-label="Open menu"
               >

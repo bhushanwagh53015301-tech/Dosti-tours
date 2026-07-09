@@ -12,7 +12,6 @@ import { Testimonials } from '@/sections/Testimonials';
 import { GallerySection } from '@/sections/GallerySection';
 import { BlogPreview } from '@/sections/BlogPreview';
 import { FAQSection } from '@/sections/FAQSection';
-import { NewsletterCTA } from '@/sections/NewsletterCTA';
 
 export function HomePage() {
   return (
@@ -34,7 +33,6 @@ export function HomePage() {
       <GallerySection />
       <BlogPreview />
       <FAQSection />
-      <NewsletterCTA />
     </motion.div>
   );
 }
