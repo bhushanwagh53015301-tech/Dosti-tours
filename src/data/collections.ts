@@ -45,4 +45,22 @@ export const COLLECTIONS: Collection[] = [
     tag: 'special',
     size: 'large',
   },
+  {
+    id: 'c5',
+    title: 'International Escapes',
+    subtitle: 'Popular overseas tours with easy group planning',
+    image: '/home-banners/dubai.jpg',
+    packageCount: 9,
+    tag: 'international',
+    size: 'small',
+  },
+  {
+    id: 'c6',
+    title: 'Group & Friends Trips',
+    subtitle: 'Comfortable departures for reunion-style travel plans',
+    image: '/home-banners/chardham.webp',
+    packageCount: 11,
+    tag: 'group',
+    size: 'small',
+  },
 ];

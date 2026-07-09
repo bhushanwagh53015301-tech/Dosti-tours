@@ -26,12 +26,14 @@ export function CuratedCollections() {
           />
 
           {/* Asymmetric grid */}
-          <motion.div variants={fadeUpVariants} custom={2} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {COLLECTIONS.map((col, i) => (
+          <motion.div variants={fadeUpVariants} custom={2} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {COLLECTIONS.map(col => (
               <Link
                 key={col.id}
                 to={`/packages?tag=${col.tag}`}
-                className={`group relative overflow-hidden rounded-2xl ${i === 0 || i === 3 ? 'lg:row-span-1' : ''} ${i === 0 ? 'md:col-span-2 lg:col-span-2 h-72 lg:h-80' : 'h-56 lg:h-64'}`}
+                className={`group relative overflow-hidden rounded-2xl ${
+                  col.size === 'large' ? 'md:col-span-2 lg:col-span-2 h-72 lg:h-80' : 'h-56 lg:h-64'
+                }`}
               >
                 <img
                   src={col.image}
