@@ -23,8 +23,8 @@ export function GallerySection() {
           variants={containerVariants}
         >
           <SectionHeading
-            eyebrow="Moments with Dosti Tours"
-            title="A World of Memories"
+            eyebrow="A Moment of Dosti Tours"
+            title="Group and Tour Pictures"
             subtitle="Snapshots from our travelers' adventures — each one a story waiting to be told."
             className="mb-10"
           />

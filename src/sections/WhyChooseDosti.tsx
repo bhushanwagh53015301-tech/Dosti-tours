@@ -1,10 +1,16 @@
 import { motion } from 'framer-motion';
-import { Shield, Gem, Headphones, BadgeDollarSign, Sliders } from 'lucide-react';
+import { Shield, Gem, Headphones, BadgeDollarSign, Sliders, UtensilsCrossed } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useInViewAnimation } from '@/hooks/useInViewAnimation';
 import { containerVariants, fadeUpVariants } from '@/lib/animations';
 
-const WHY_ITEMS = [
+export const WHY_ITEMS = [
+  {
+    icon: UtensilsCrossed,
+    title: 'Home-Style Maharashtrian Cuisine',
+    description: 'Experience the authentic taste of pure Maharashtrian home-style cuisine, freshly prepared in our own kitchen.',
+    color: 'bg-orange-50 text-orange-600',
+  },
   {
     icon: Shield,
     title: 'Transparent Pricing',
@@ -41,7 +47,7 @@ export function WhyChooseDosti() {
   const { ref, controls } = useInViewAnimation();
 
   return (
-    <section className="section-padding bg-cream">
+    <section id="why-dosti" className="section-padding bg-cream scroll-mt-24">
       <div className="max-w-7xl mx-auto container-padding">
         <motion.div ref={ref} initial="hidden" animate={controls} variants={containerVariants} className="flex flex-col gap-12">
           <SectionHeading
@@ -50,7 +56,13 @@ export function WhyChooseDosti() {
             subtitle="The business is built around spiritual routes, family comfort, group coordination and direct customer support."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="rounded-2xl border border-orange-200 bg-orange-50 px-6 py-5 text-center shadow-sm sm:px-10">
+            <p className="text-base font-bold leading-relaxed text-orange-900 sm:text-lg">
+              Experience the authentic taste of pure Maharashtrian home-style cuisine, freshly prepared in our own kitchen.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {WHY_ITEMS.map((item, index) => {
               const Icon = item.icon;
               return (

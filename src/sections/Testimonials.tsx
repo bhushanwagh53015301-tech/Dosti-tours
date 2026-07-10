@@ -28,9 +28,9 @@ export function Testimonials() {
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-10">
             <SectionHeading
-              eyebrow="What Travelers Say"
-              title="Stories from Our Dosti Family"
-              subtitle="Real reviews from real travelers who trusted us with their most cherished moments."
+              eyebrow="Stories from Family"
+              title="Google Page Reviews Can Be Shown Here"
+              subtitle="Add selected Google page reviews here to show real family feedback and build confidence before enquiry."
               align="left"
             />
             <div className="flex gap-2 flex-shrink-0">

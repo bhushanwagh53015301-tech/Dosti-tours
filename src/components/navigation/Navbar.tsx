@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Menu } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useNavScroll } from '@/hooks/useNavScroll';
-import { LOGO_PATH, NAV_LINKS, SITE_NAME } from '@/lib/constants';
+import { LOGO_PATH, NAV_LINKS, SITE_NAME, SITE_TAGLINE } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { MobileMenu } from './MobileMenu';
 
@@ -47,7 +47,10 @@ export function Navbar() {
                 <span className="block text-xl font-extrabold leading-none text-white">
                   Dosti
                 </span>
-                <span className={cn('text-[10px] leading-none font-medium tracking-[0.2em] uppercase', isOverlayMode ? 'text-white/70' : 'text-white/55')}>
+                <span className={cn('block text-[10px] leading-tight font-bold text-gold', isOverlayMode ? 'text-gold' : 'text-gold/90')}>
+                  {SITE_TAGLINE}
+                </span>
+                <span className={cn('block text-[9px] leading-none font-medium tracking-[0.18em] uppercase', isOverlayMode ? 'text-white/70' : 'text-white/55')}>
                   Tours & Travels
                 </span>
               </div>

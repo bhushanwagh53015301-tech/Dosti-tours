@@ -7,7 +7,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  FileText,
   MapPin,
+  MessageCircle,
   Phone,
   Star,
   Users,
@@ -18,7 +20,7 @@ import { PackageCard } from '@/components/common/PackageCard';
 import { StarRating } from '@/components/ui/StarRating';
 import { Badge } from '@/components/ui/Badge';
 import { pageTransitionVariants } from '@/lib/animations';
-import { PHONE } from '@/lib/constants';
+import { PHONE, WHATSAPP } from '@/lib/constants';
 
 export function PackageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -29,7 +31,6 @@ export function PackageDetailPage() {
     name: '',
     email: '',
     phone: '',
-    date: '',
     group: '2',
     message: '',
   });
@@ -193,6 +194,40 @@ export function PackageDetailPage() {
               </div>
             </div>
 
+            <div className="rounded-2xl border border-primary-100 bg-white p-6 shadow-card">
+              <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="mb-1 text-xs font-bold uppercase tracking-widest text-accent">Tour Format</p>
+                  <h2 className="text-xl font-extrabold text-gray-900">Everything Shared Clearly</h2>
+                </div>
+                <a
+                  href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi! Please send me the WhatsApp itinerary for ${pkg.title}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-green-600"
+                >
+                  <MessageCircle size={17} />
+                  WhatsApp Itinerary
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[
+                  'Highlights ✔',
+                  'Itinerary ✔',
+                  'Inclusion - Refer to Catalogue',
+                  'Exclusion - Shared before confirmation',
+                  'Pricing Policy',
+                  'Cancellation Policy',
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-2 rounded-xl bg-primary-50 px-4 py-3 text-sm font-semibold text-gray-700">
+                    <FileText size={16} className="text-primary" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="rounded-2xl bg-green-50 p-5">
                 <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-gray-900">
@@ -274,7 +309,6 @@ export function PackageDetailPage() {
                       { label: 'Full Name', key: 'name', type: 'text', placeholder: 'Your name' },
                       { label: 'Email', key: 'email', type: 'email', placeholder: 'your@email.com' },
                       { label: 'Phone', key: 'phone', type: 'tel', placeholder: '+91 98765 43210' },
-                      { label: 'Travel Date', key: 'date', type: 'date', placeholder: '' },
                     ].map((field) => (
                       <div key={field.key}>
                         <label className="mb-1 block text-xs font-semibold text-gray-500">{field.label}</label>

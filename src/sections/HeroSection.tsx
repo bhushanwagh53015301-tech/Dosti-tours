@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, MapPin, Calendar, Users, ChevronDown, Clock3, Phone, MessageCircle } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Search, MapPin, Calendar, Users, ChevronDown, Clock3, Phone, MessageCircle, HeartHandshake } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { LOGO_PATH, PHONE, SITE_NAME, SITE_TAGLINE, WHATSAPP } from '@/lib/constants';
 import { PACKAGES } from '@/data/packages';
 
 const HERO_SLIDES = [
   {
     name: 'Narmada',
-    image: '/home-banners/narmada.jpg',
+    image: 'https://dosti-tours-and-travels.vercel.app/assets/saurashtra-DaEEP_lv.jpg',
   },
   {
     name: 'Chardham',
@@ -110,7 +110,8 @@ export function HeroSection() {
               <img src={LOGO_PATH} alt={SITE_NAME} className="h-full w-full object-contain" />
             </div>
             <div className="text-left">
-              <div className="font-extrabold text-base leading-tight">Maharashtra Based Tours & Travels</div>
+              <div className="font-extrabold text-base leading-tight">Dosti Tour & Travels</div>
+              <div className="text-sm font-bold text-gold">{SITE_TAGLINE}</div>
               <div className="text-xs text-white/75">Trusted group departures with personal support</div>
             </div>
           </motion.div>
@@ -185,11 +186,26 @@ export function HeroSection() {
             </a>
           </motion.div>
 
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.72, duration: 0.5 }}
+            className="mb-6"
+          >
+            <Link
+              to="/why-dosti"
+              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-primary"
+            >
+              <HeartHandshake size={18} />
+              Why Dosti Tours?
+            </Link>
+          </motion.div>
+
           <motion.form
             onSubmit={handleSearch}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75, duration: 0.6, ease: 'easeOut' as const }}
+            transition={{ delay: 0.82, duration: 0.6, ease: 'easeOut' as const }}
             className="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-2 shadow-glass flex flex-col sm:flex-row gap-2"
           >
             <div className="flex-1 flex items-center gap-2 bg-white/10 rounded-xl px-4 py-3">

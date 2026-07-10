@@ -28,7 +28,7 @@ export function OurServices() {
           <SectionHeading
             eyebrow="What We Offer"
             title="Travel Support That Feels Personal"
-            subtitle="From spiritual circuits to family departures, we handle planning, coordination and support with a practical human touch."
+            subtitle="A home-like travel experience with fresh, home-cooked meals from our own kitchen."
             className="mb-10"
           />
 

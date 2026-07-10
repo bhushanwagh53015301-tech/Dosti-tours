@@ -17,13 +17,14 @@ export const SOCIAL_LINKS = {
 };
 
 export const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Why Dosti Tours?', href: '/why-dosti' },
   {
     label: 'Tours',
     dropdown: [
       { label: 'All Packages', href: '/packages' },
-      { label: 'Spiritual Tours', href: '/packages?tag=spiritual' },
-      { label: 'Family Tours', href: '/packages?tag=family' },
-      { label: 'Adventure Tours', href: '/packages?tag=adventure' },
+      { label: 'Domestic Tours', href: '/packages?category=domestic' },
+      { label: 'Short Tours', href: '/packages?tag=weekend' },
       { label: 'International Tours', href: '/packages?category=international' },
     ],
   },

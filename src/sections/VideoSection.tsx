@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Play, Clock } from 'lucide-react';
+import { Clock, Play } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useInViewAnimation } from '@/hooks/useInViewAnimation';
 import { containerVariants, fadeUpVariants } from '@/lib/animations';
@@ -7,24 +7,24 @@ import { containerVariants, fadeUpVariants } from '@/lib/animations';
 const VIDEOS = [
   {
     id: 'v1',
-    title: 'Life on the Backwaters — A Kerala Story',
-    duration: '4:32',
-    thumbnail: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=700&q=80&auto=format&fit=crop',
-    category: 'Destination Reel',
+    title: 'Reels from Recent Group Tours',
+    duration: '0:30',
+    thumbnail: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=700&q=80&auto=format&fit=crop',
+    category: 'Reels',
   },
   {
     id: 'v2',
-    title: 'Riding Through Ladakh: 8 Days, 2 Wheels',
-    duration: '7:18',
-    thumbnail: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=700&q=80&auto=format&fit=crop',
-    category: 'Travel Vlog',
+    title: 'YouTube Shorts for Package Highlights',
+    duration: '0:45',
+    thumbnail: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80&auto=format&fit=crop',
+    category: 'YouTube Shorts',
   },
   {
     id: 'v3',
-    title: 'Dosti Tours: What Our Travelers Say',
-    duration: '2:45',
+    title: 'Family Stories and Tour Memories',
+    duration: '1:00',
     thumbnail: 'https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=700&q=80&auto=format&fit=crop',
-    category: 'Testimonials',
+    category: 'Stories',
   },
 ];
 
@@ -34,28 +34,18 @@ export function VideoSection() {
   return (
     <section className="section-padding bg-primary-900">
       <div className="max-w-7xl mx-auto container-padding">
-        <motion.div
-          ref={ref}
-          initial="hidden"
-          animate={controls}
-          variants={containerVariants}
-        >
+        <motion.div ref={ref} initial="hidden" animate={controls} variants={containerVariants}>
           <SectionHeading
-            eyebrow="Watch & Wander"
-            title="Travel Stories That Inspire"
-            subtitle="See the world through the eyes of our travelers. Real trips, real emotions, real magic."
+            eyebrow="Watch & Wonder"
+            title="Reels, YouTube Shorts and Family Stories"
+            subtitle="Use this section for short reels, YouTube Shorts, customer stories and quick glimpses from your actual Dosti Tours groups."
             light
             className="mb-10"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {VIDEOS.map((video, i) => (
-              <motion.div
-                key={video.id}
-                variants={fadeUpVariants}
-                custom={i}
-                className="group relative overflow-hidden rounded-2xl cursor-pointer"
-              >
+              <motion.div key={video.id} variants={fadeUpVariants} custom={i} className="group relative overflow-hidden rounded-2xl cursor-pointer">
                 <div className="aspect-video relative overflow-hidden">
                   <img
                     src={video.thumbnail}
@@ -65,11 +55,7 @@ export function VideoSection() {
                   />
                   <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors" />
 
-                  {/* Play button */}
-                  <motion.div
-                    className="absolute inset-0 flex items-center justify-center"
-                    whileHover={{ scale: 1.05 }}
-                  >
+                  <motion.div className="absolute inset-0 flex items-center justify-center" whileHover={{ scale: 1.05 }}>
                     <motion.div
                       animate={{ scale: [1, 1.1, 1] }}
                       transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut', repeatDelay: 1 }}
@@ -79,7 +65,6 @@ export function VideoSection() {
                     </motion.div>
                   </motion.div>
 
-                  {/* Duration */}
                   <div className="absolute bottom-3 right-3 flex items-center gap-1 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-lg">
                     <Clock size={11} />
                     {video.duration}

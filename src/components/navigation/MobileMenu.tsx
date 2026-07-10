@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Phone, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { NAV_LINKS, PHONE } from '@/lib/constants';
+import { NAV_LINKS, PHONE, SITE_TAGLINE } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 
 interface MobileMenuProps {
@@ -62,6 +62,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className="flex items-center justify-between px-6 py-5 border-b border-primary-400">
               <div>
                 <p className="text-white font-extrabold text-xl">Dosti Tour &amp; Travels</p>
+                <p className="text-gold text-xs font-bold">{SITE_TAGLINE}</p>
                 <p className="text-white/60 text-xs">Spiritual, family and group departures</p>
               </div>
               <button

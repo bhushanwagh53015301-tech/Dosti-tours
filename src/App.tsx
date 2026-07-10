@@ -10,6 +10,7 @@ const AboutPage        = lazy(() => import('@/pages/AboutPage').then(m => ({ def
 const ContactPage      = lazy(() => import('@/pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const BlogPage         = lazy(() => import('@/pages/BlogPage').then(m => ({ default: m.BlogPage })));
 const BlogDetailPage   = lazy(() => import('@/pages/BlogDetailPage').then(m => ({ default: m.BlogDetailPage })));
+const WhyDostiPage     = lazy(() => import('@/pages/WhyDostiPage').then(m => ({ default: m.WhyDostiPage })));
 
 function Spinner() {
   return (
@@ -23,8 +24,16 @@ function ScrollToTop() {
   const location = useLocation();
 
   useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 0);
+      return;
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, location.hash]);
 
   return null;
 }
@@ -42,6 +51,7 @@ export default function App() {
             <Route path="/packages"          element={<PackagesPage />} />
             <Route path="/packages/:slug"    element={<PackageDetailPage />} />
             <Route path="/about"             element={<AboutPage />} />
+            <Route path="/why-dosti"         element={<WhyDostiPage />} />
             <Route path="/contact"           element={<ContactPage />} />
             <Route path="/blog"              element={<BlogPage />} />
             <Route path="/blog/:slug"        element={<BlogDetailPage />} />

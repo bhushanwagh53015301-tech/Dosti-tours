@@ -7,7 +7,7 @@ import { useInViewAnimation } from '@/hooks/useInViewAnimation';
 
 export function ContactPage() {
   const { ref, controls } = useInViewAnimation();
-  const [form, setForm] = useState({ name: '', email: '', phone: '', destination: '', date: '', travellers: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', destination: '', travellers: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -94,7 +94,6 @@ export function ContactPage() {
                     { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: 'Your phone number' },
                     { label: 'Email', key: 'email', type: 'email', placeholder: 'Optional email' },
                     { label: 'Destination', key: 'destination', type: 'text', placeholder: 'Lakshadweep, Kashmir, Ayodhya...' },
-                    { label: 'Travel Date', key: 'date', type: 'date', placeholder: '' },
                     { label: 'Travellers', key: 'travellers', type: 'number', placeholder: 'No. of travellers' },
                   ].map(field => (
                     <div key={field.key}>
