@@ -45,6 +45,7 @@ export function Footer() {
               <div>
                 <p className="text-xl font-extrabold leading-none">Dosti</p>
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/50">Tours & Travels</p>
+                <p className="mt-1 text-xs font-bold text-gold">{SITE_TAGLINE}</p>
               </div>
             </Link>
             <p className="mb-6 max-w-xs text-sm leading-relaxed text-white/60">

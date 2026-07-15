@@ -8,6 +8,7 @@ import type { TourPackage } from '@/types';
 interface PackageCardProps {
   pkg: TourPackage;
   className?: string;
+  layout?: 'grid' | 'list';
 }
 
 const badgeVariants: Record<string, 'accent' | 'gold' | 'green' | 'primary'> = {
@@ -17,7 +18,7 @@ const badgeVariants: Record<string, 'accent' | 'gold' | 'green' | 'primary'> = {
   'Limited': 'primary',
 };
 
-export function PackageCard({ pkg, className }: PackageCardProps) {
+export function PackageCard({ pkg, className, layout = 'grid' }: PackageCardProps) {
   const { ref, handleMouseMove, handleMouseLeave } = useTilt({ maxTilt: 5, scale: 1.02 });
   const hasPrice = pkg.price.discounted > 0;
 
@@ -27,9 +28,13 @@ export function PackageCard({ pkg, className }: PackageCardProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ transformStyle: 'preserve-3d' }}
-      className={cn('group flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-card', className)}
+      className={cn(
+        'group flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-card',
+        layout === 'list' && 'sm:flex-row',
+        className
+      )}
     >
-      <div className="relative h-52 flex-shrink-0 overflow-hidden">
+      <div className={cn('relative h-52 flex-shrink-0 overflow-hidden', layout === 'list' && 'sm:h-auto sm:min-h-56 sm:w-72 lg:w-80')}>
         <img
           src={pkg.coverImage}
           alt={pkg.title}
@@ -66,9 +71,9 @@ export function PackageCard({ pkg, className }: PackageCardProps) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className={cn('flex flex-1 flex-col p-4', layout === 'list' && 'sm:p-6')}>
         <div className="mb-1 flex items-start justify-between gap-2">
-          <h3 className="line-clamp-2 text-sm font-bold leading-snug text-gray-900">{pkg.title}</h3>
+          <h3 className={cn('line-clamp-2 text-sm font-bold leading-snug text-gray-900', layout === 'list' && 'sm:text-lg')}>{pkg.title}</h3>
         </div>
 
         <div className="mb-3 flex items-center gap-1 text-xs text-gray-500">

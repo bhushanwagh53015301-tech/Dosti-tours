@@ -1,7 +1,8 @@
 import type { TourPackage } from '@/types';
 import { BROCHURE_PACKAGES } from '@/data/brochurePackages';
+import { getBrochureItinerary } from '@/data/brochureItineraries';
 
-export const PACKAGES: TourPackage[] = [
+const PACKAGE_CATALOG: TourPackage[] = [
   {
     id: 'p1',
     slug: 'lakshadweep-goa',
@@ -429,13 +430,27 @@ export const PACKAGES: TourPackage[] = [
       { day: 6, title: 'Departure', description: 'Trip ends with the return leg home.', activities: ['Return journey'], meals: ['Breakfast'], accommodation: '' },
     ],
     departureCity: 'Thane / Mumbai',
-    groupSize: 'Family and spiritual group',
+    groupSize: 'Family and spiritual group tour',
     featured: false,
     trending: false,
     badge: 'Limited',
   },
   ...BROCHURE_PACKAGES,
 ];
+
+export const PACKAGES: TourPackage[] = PACKAGE_CATALOG.map((pkg) => {
+  const itinerary = getBrochureItinerary(pkg.slug);
+  if (!itinerary) return pkg;
+
+  return {
+    ...pkg,
+    itinerary,
+    duration: {
+      nights: Math.max(itinerary.length - 1, 1),
+      days: itinerary.length,
+    },
+  };
+});
 
 export const MORE_TOUR_OPTIONS = [
   'Assam Arunachal Meghalaya',

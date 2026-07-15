@@ -1,4 +1,4 @@
-export const SITE_NAME = 'Dosti Tour & Travels';
+export const SITE_NAME = 'Dosti Tours & Travels';
 export const SITE_TAGLINE = 'Relation of Friendship';
 export const LOGO_PATH = '/dosti-logo.jpeg';
 

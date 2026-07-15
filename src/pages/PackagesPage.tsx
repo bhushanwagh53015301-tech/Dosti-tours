@@ -1,7 +1,7 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal, X, Search } from 'lucide-react';
+import { LayoutGrid, List, SlidersHorizontal, X, Search } from 'lucide-react';
 import { MORE_TOUR_OPTIONS, PACKAGES } from '@/data/packages';
 import { PackageCard } from '@/components/common/PackageCard';
 import { pageTransitionVariants, fadeUpVariants, containerVariants } from '@/lib/animations';
@@ -10,6 +10,10 @@ import { PHONE, WHATSAPP } from '@/lib/constants';
 
 const DURATIONS = ['1-3 Nights', '4-6 Nights', '7-10 Nights', '10+ Nights'];
 const CATEGORIES = ['domestic', 'international'] as const;
+const THEMES = [
+  { value: 'spiritual', label: 'Spiritual Group tours' },
+  { value: 'group', label: 'Group Tour' },
+] as const;
 const SORT_OPTIONS = ['Featured', 'Price: Low to High', 'Price: High to Low', 'Highest Rated', 'Duration'];
 
 export function PackagesPage() {
@@ -23,6 +27,14 @@ export function PackagesPage() {
   const [maxPrice, setMaxPrice] = useState(100000);
   const [sortBy, setSortBy] = useState('Featured');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const requestedCategory = params.get('category');
+  const lockedCategory = requestedCategory === 'domestic' || requestedCategory === 'international' ? requestedCategory : '';
+  const visibleCategories = lockedCategory ? CATEGORIES.filter(item => item === lockedCategory) : CATEGORIES;
+
+  useEffect(() => {
+    setCategory(lockedCategory);
+  }, [lockedCategory]);
 
   const filtered = useMemo(() => {
     let result = [...PACKAGES];
@@ -48,7 +60,7 @@ export function PackagesPage() {
   }, [category, duration, maxPrice, search, sortBy, tag]);
 
   const resetFilters = () => {
-    setCategory('');
+    setCategory(lockedCategory);
     setSearch('');
     setTag('');
     setTravelMonth('');
@@ -79,7 +91,9 @@ export function PackagesPage() {
     <motion.div variants={pageTransitionVariants} initial="initial" animate="animate" exit="exit" className="min-h-screen">
       <div className="bg-primary-900 pt-32 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-3">Dosti Tour Packages</h1>
+          <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-3">
+            {lockedCategory === 'domestic' ? 'Domestic Tour Packages' : lockedCategory === 'international' ? 'International Tour Packages' : 'Dosti Tour Packages'}
+          </h1>
           <p className="text-white/60 text-base">{filtered.length} active packages with more brochure departures available on request.</p>
           {searchSummary.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -113,9 +127,9 @@ export function PackagesPage() {
               <div>
                 <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-2">Category</label>
                 <div className="space-y-2">
-                  {CATEGORIES.map(item => (
+                  {visibleCategories.map(item => (
                     <label key={item} className="flex items-center gap-2 cursor-pointer">
-                      <input type="radio" name="category" checked={category === item} onChange={() => setCategory(category === item ? '' : item)} className="accent-primary" />
+                      <input type="radio" name="category" checked={category === item} onChange={() => !lockedCategory && setCategory(category === item ? '' : item)} disabled={Boolean(lockedCategory)} className="accent-primary" />
                       <span className="text-sm text-gray-700 capitalize">{item}</span>
                     </label>
                   ))}
@@ -125,16 +139,16 @@ export function PackagesPage() {
               <div>
                 <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-2">Theme</label>
                 <div className="flex flex-wrap gap-2">
-                  {['spiritual', 'family', 'adventure', 'group', 'leisure'].map(item => (
+                  {THEMES.map(item => (
                     <button
-                      key={item}
-                      onClick={() => setTag(tag === item ? '' : item)}
+                      key={item.value}
+                      onClick={() => setTag(tag === item.value ? '' : item.value)}
                       className={cn(
                         'text-xs px-3 py-1.5 rounded-full border transition-colors',
-                        tag === item ? 'bg-primary text-white border-primary' : 'border-gray-200 text-gray-600 hover:border-primary hover:text-primary'
+                        tag === item.value ? 'bg-primary text-white border-primary' : 'border-gray-200 text-gray-600 hover:border-primary hover:text-primary'
                       )}
                     >
-                      {item}
+                      {item.label}
                     </button>
                   ))}
                 </div>
@@ -172,6 +186,26 @@ export function PackagesPage() {
                 <select value={sortBy} onChange={e => setSortBy(e.target.value)} className="border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-primary">
                   {SORT_OPTIONS.map(option => <option key={option}>{option}</option>)}
                 </select>
+                <div className="flex items-center rounded-xl border border-gray-200 bg-white p-1" aria-label="Package view">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('grid')}
+                    aria-label="Grid view"
+                    aria-pressed={viewMode === 'grid'}
+                    className={cn('rounded-lg p-2 transition-colors', viewMode === 'grid' ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-100')}
+                  >
+                    <LayoutGrid size={17} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('list')}
+                    aria-label="List view"
+                    aria-pressed={viewMode === 'list'}
+                    className={cn('rounded-lg p-2 transition-colors', viewMode === 'list' ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-100')}
+                  >
+                    <List size={17} />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -203,9 +237,14 @@ export function PackagesPage() {
               </div>
             )}
 
-            <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className={cn('grid grid-cols-1 gap-5', viewMode === 'grid' && 'sm:grid-cols-2 xl:grid-cols-3')}
+            >
               {filtered.length === 0 ? (
-                <div className="col-span-3 text-center py-20 text-gray-400">
+                <div className="col-span-full text-center py-20 text-gray-400">
                   <p className="text-lg font-semibold mb-2">No packages found</p>
                   <p className="text-sm">Try adjusting your filters</p>
                   <button onClick={resetFilters} className="mt-4 text-primary text-sm font-semibold hover:underline">Clear filters</button>
@@ -213,7 +252,7 @@ export function PackagesPage() {
               ) : (
                 filtered.map((pkg, index) => (
                   <motion.div key={pkg.id} variants={fadeUpVariants} custom={index}>
-                    <PackageCard pkg={pkg} />
+                    <PackageCard pkg={pkg} layout={viewMode} />
                   </motion.div>
                 ))
               )}
@@ -254,22 +293,22 @@ export function PackagesPage() {
                 <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..." className="text-sm flex-1 focus:outline-none" />
               </div>
               <div className="flex flex-wrap gap-2">
-                {['spiritual', 'family', 'adventure', 'group', 'leisure'].map(item => (
+                {THEMES.map(item => (
                   <button
-                    key={item}
-                    onClick={() => setTag(tag === item ? '' : item)}
+                    key={item.value}
+                    onClick={() => setTag(tag === item.value ? '' : item.value)}
                     className={cn(
                       'text-xs px-3 py-1.5 rounded-full border transition-colors',
-                      tag === item ? 'bg-primary text-white border-primary' : 'border-gray-200 text-gray-600'
+                      tag === item.value ? 'bg-primary text-white border-primary' : 'border-gray-200 text-gray-600'
                     )}
                   >
-                    {item}
+                    {item.label}
                   </button>
                 ))}
               </div>
-              {CATEGORIES.map(item => (
+              {visibleCategories.map(item => (
                 <label key={item} className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="m-cat" checked={category === item} onChange={() => setCategory(category === item ? '' : item)} className="accent-primary" />
+                  <input type="radio" name="m-cat" checked={category === item} onChange={() => !lockedCategory && setCategory(category === item ? '' : item)} disabled={Boolean(lockedCategory)} className="accent-primary" />
                   <span className="text-sm capitalize">{item}</span>
                 </label>
               ))}

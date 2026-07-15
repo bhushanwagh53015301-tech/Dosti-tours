@@ -9,22 +9,27 @@ const HERO_SLIDES = [
   {
     name: 'Narmada',
     image: 'https://dosti-tours-and-travels.vercel.app/assets/saurashtra-DaEEP_lv.jpg',
+    color: '#f97316',
   },
   {
     name: 'Chardham',
     image: '/home-banners/chardham.webp',
+    color: '#ec4899',
   },
   {
     name: 'Bhutan',
     image: '/home-banners/bhutan.jpg',
+    color: '#a855f7',
   },
   {
     name: 'Dubai',
     image: '/home-banners/dubai.jpg',
+    color: '#f59e0b',
   },
   {
     name: 'Thailand',
     image: '/home-banners/thailand.jpg',
+    color: '#06b6d4',
   },
 ];
 
@@ -93,6 +98,17 @@ export function HeroSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 1.5, ease: 'easeInOut' }}
             className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
+        <AnimatePresence>
+          <motion.div
+            key={imgIndex}
+            initial={{ opacity: 0.75 }}
+            animate={{ opacity: 0.2 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.4, ease: 'easeOut' }}
+            className="absolute inset-0 mix-blend-screen"
+            style={{ background: `radial-gradient(circle at 50% 35%, ${HERO_SLIDES[imgIndex].color}, transparent 65%)` }}
           />
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/30 to-primary/80" />

@@ -47,11 +47,11 @@ export function Navbar() {
                 <span className="block text-xl font-extrabold leading-none text-white">
                   Dosti
                 </span>
-                <span className={cn('block text-[10px] leading-tight font-bold text-gold', isOverlayMode ? 'text-gold' : 'text-gold/90')}>
-                  {SITE_TAGLINE}
-                </span>
                 <span className={cn('block text-[9px] leading-none font-medium tracking-[0.18em] uppercase', isOverlayMode ? 'text-white/70' : 'text-white/55')}>
                   Tours & Travels
+                </span>
+                <span className={cn('mt-0.5 block text-[10px] leading-tight font-bold text-gold', isOverlayMode ? 'text-gold' : 'text-gold/90')}>
+                  {SITE_TAGLINE}
                 </span>
               </div>
             </Link>

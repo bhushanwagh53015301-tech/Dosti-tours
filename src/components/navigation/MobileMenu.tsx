@@ -61,9 +61,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-primary-400">
               <div>
-                <p className="text-white font-extrabold text-xl">Dosti Tour &amp; Travels</p>
-                <p className="text-gold text-xs font-bold">{SITE_TAGLINE}</p>
+                <p className="text-white font-extrabold text-xl">Dosti Tours &amp; Travels</p>
                 <p className="text-white/60 text-xs">Spiritual, family and group departures</p>
+                <p className="mt-1 text-gold text-xs font-bold">{SITE_TAGLINE}</p>
               </div>
               <button
                 onClick={onClose}

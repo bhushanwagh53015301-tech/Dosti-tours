@@ -1,4 +1,5 @@
 import type { ItineraryDay, TourPackage } from '@/types';
+import { getBrochureItinerary } from '@/data/brochureItineraries';
 
 const PRICE_ON_REQUEST = {
   original: 0,
@@ -109,20 +110,22 @@ function buildItinerary(days: number, route: string[]): ItineraryDay[] {
 
 function createBrochurePackage(seed: BrochureSeed): TourPackage {
   const coverImage = BROCHURE_IMAGE_LIBRARY[seed.coverKey];
+  const slug = makeSlug(seed.title);
+  const itinerary = getBrochureItinerary(slug) ?? buildItinerary(seed.days, seed.route);
   const fallbackImage = seed.category === 'international'
     ? BROCHURE_IMAGE_LIBRARY.beach
     : BROCHURE_IMAGE_LIBRARY.spiritual;
 
   return {
     id: seed.id,
-    slug: makeSlug(seed.title),
+    slug,
     title: seed.title,
     subtitle: seed.subtitle,
     destination: seed.destination,
     country: seed.country,
     category: seed.category,
     tags: seed.tags,
-    duration: { nights: Math.max(seed.days - 1, 1), days: seed.days },
+    duration: { nights: Math.max(itinerary.length - 1, 1), days: itinerary.length },
     price: PRICE_ON_REQUEST,
     rating: 4.7,
     reviewCount: 18,
@@ -136,7 +139,7 @@ function createBrochurePackage(seed: BrochureSeed): TourPackage {
       'Group assistance for major route points',
     ],
     exclusions: seed.category === 'international' ? INTERNATIONAL_EXCLUSIONS : DOMESTIC_EXCLUSIONS,
-    itinerary: buildItinerary(seed.days, seed.route),
+    itinerary,
     departureCity: seed.departureCity || 'Thane / Mumbai',
     groupSize: seed.groupSize || 'Brochure group departure',
     featured: seed.featured || false,
