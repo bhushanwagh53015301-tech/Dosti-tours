@@ -35,6 +35,11 @@ const BROCHURE_SCHEDULES: Record<string, string[]> = {
     "Early morning jungle safari at Kaziranga National Park. After breakfast, visit Kaziranga Orchid Research Center. Overnight stay at Kaziranga.",
     "After breakfast, travel to Guwahati. Flight/train back to Mumbai. Tour ends.",
   ],
+  "ayodhya": [
+    "Afternoon arrival in Ayodhya and overnight stay.",
+    "After morning tea and breakfast, visit the world-famous Shri Ram Mandir. For security reasons, bags, mobile phones, combs, pens, watches and similar belongings are not permitted inside. Continue to Hanuman Garhi for darshan, followed by Kanak Mandir, the Sarayu River and Sita Mahal. Overnight stay in Ayodhya.",
+    "After morning tea and breakfast, visit any remaining sightseeing places, then depart for Mumbai by train or flight.",
+  ],
   "coastal-karnataka": [
     "Mumbai to Udupi train journey.",
     "Morning arrival at Udupi. Visit Venugopal Shri Krishna Mandir, Manipal, Krishna Mandir. Stay at Udupi.",
@@ -425,6 +430,12 @@ const BROCHURE_SCHEDULES: Record<string, string[]> = {
     "Morning walk/horse/dolli/helicopter journey to Vaishnodevi. Mahakali, Shaktipeeth Devi Darshan, the combined form of Mahasaraswati and Mahalakshmi and stay at Katra.",
     "In the morning, travel to Shivkhori for sightseeing. In the evening, travel to Delhi - Mumbai by train.",
   ],
+  "hyderabad-ramoji-srisailam": [
+    "Morning arrival in Hyderabad. Visit Charminar, Salar Jung Museum, the Zoo and Sudha Cars Museum. Enjoy shopping and stay overnight in Hyderabad.",
+    "Visit Ramoji Film City in the morning and return to Hyderabad at night for the overnight stay.",
+    "Morning departure for Srisailam. On arrival, visit Bhramaramba Mallikarjuna Temple, Sakshi Ganapati and Patal Ganga. Overnight stay in Srisailam.",
+    "Depart from Srisailam for Hyderabad. On arrival, continue towards Mumbai at night by flight or train.",
+  ],
 };
 
 function makeDayTitle(description: string, day: number) {
@@ -447,4 +458,3 @@ export function getBrochureItinerary(slug: string): ItineraryDay[] | undefined {
     accommodation: '',
   }));
 }
-

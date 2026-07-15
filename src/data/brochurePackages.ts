@@ -805,7 +805,7 @@ const BROCHURE_SEEDS: BrochureSeed[] = [
   {
     id: 'bp47',
     title: 'Ayodhya',
-    subtitle: 'A short spiritual break focused on Shri Ram Mandir and Ayodhya’s core pilgrimage sites.',
+    subtitle: "A short spiritual break focused on Shri Ram Mandir and Ayodhya's core pilgrimage sites.",
     destination: 'Ayodhya, Uttar Pradesh',
     country: 'India',
     category: 'domestic',
